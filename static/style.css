@@ -1,0 +1,10 @@
+body { font-family: 'Inter', sans-serif; }
+
+.task:hover { transform: translateY(-3px); }
+input[type="checkbox"] { accent-color: #3b82f6; }
+.completed input[type="text"] { text-decoration: line-through; opacity:0.6; }
+.badge { font-weight:600; font-size:0.8rem; }
+.photo{ border-radius:50%;
+    width:150px;
+    height:100px;
+}
