@@ -4,7 +4,9 @@ from werkzeug.security import generate_password_hash, check_password_hash
 
 app = Flask(__name__)
 app.secret_key = "final_year_secret_key"
-DATABASE = "todo.db"
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+DATABASE = os.path.join(BASE_DIR, "todo.db")
+
 
 # ---------- DB ----------
 def get_db():
@@ -13,27 +15,27 @@ def get_db():
     return conn
 
 def init_db():
-    if not os.path.exists(DATABASE):
-        with get_db() as db:
-            db.executescript("""
-            CREATE TABLE users (
-                id INTEGER PRIMARY KEY AUTOINCREMENT,
-                username TEXT UNIQUE,
-                password TEXT,
-                profile_image TEXT DEFAULT ''
-            );
+    with get_db() as db:
+        db.executescript("""
+        CREATE TABLE IF NOT EXISTS users (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            username TEXT UNIQUE,
+            password TEXT,
+            profile_image TEXT DEFAULT ''
+        );
 
-            CREATE TABLE tasks (
-                id INTEGER PRIMARY KEY AUTOINCREMENT,
-                title TEXT,
-                completed INTEGER DEFAULT 0,
-                priority TEXT DEFAULT 'Medium',
-                due_datetime TEXT,
-                created_at TEXT DEFAULT CURRENT_TIMESTAMP,
-                user_id INTEGER
-            );
-            """)
-            db.commit()
+        CREATE TABLE IF NOT EXISTS tasks (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            title TEXT,
+            completed INTEGER DEFAULT 0,
+            priority TEXT DEFAULT 'Medium',
+            due_datetime TEXT,
+            created_at TEXT DEFAULT CURRENT_TIMESTAMP,
+            user_id INTEGER
+        );
+        """)
+        db.commit()
+
 
 # ---------- AUTH ----------
 @app.route("/register", methods=["GET","POST"])
@@ -135,5 +137,5 @@ def update_task(id):
 
 
 if __name__ == "__main__":
-    init_db()
-    app.run(debug=True, use_reloader=False)
+   
+    app.run(debug=False)
